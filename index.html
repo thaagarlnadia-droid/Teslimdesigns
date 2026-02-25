@@ -121,8 +121,10 @@
             font-family: var(--font-hand); font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: var(--gold);
             margin-bottom: 5px; display: block; min-height: 1.5em; line-height: 1.2; text-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
         }
-        .cursor-blink { display: inline-block; width: 2px; height: 0.8em; background: var(--gold); animation: blink 1s infinite; margin-left: 10px; vertical-align: baseline; }
+        .cursor-blink { display: inline-block; width: 2px; height: 0.8em; background: var(--gold); animation: blink 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; margin-left: 10px; vertical-align: baseline; }
         
+        @keyframes blink { 0%, 100% { opacity: 0.8; } 50% { opacity: 0.2; } }
+
         .hero-title {
             font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 20px; font-weight: 400; opacity: 0; transform: translateY(20px); transition: all 1s var(--ease-lux);
         }
@@ -149,6 +151,14 @@
         }
         .phil-quote { font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 1.8rem); line-height: 1.5; color: var(--white); }
         .phil-highlight { font-family: var(--font-hand); color: var(--gold); font-size: 1.3em; display: inline-block; transform: rotate(-2deg); }
+
+        /* POSITIONING SECTION */
+        .positioning {
+            padding: 0 0 160px 0;
+            text-align: center;
+        }
+        .positioning .rope-label { display: block; margin-bottom: 20px; text-align: center; }
+        .pos-text { font-family: var(--font-body); font-size: clamp(1rem, 1.5vw, 1.1rem); line-height: 1.7; color: var(--text-dim); max-width: 700px; margin: 0 auto; }
 
         /* SCROLL-LINKED ROPE SECTION */
         .rope-section {
@@ -266,7 +276,7 @@
         .cta-gold:hover { background: var(--gold-bright); box-shadow: 0 10px 30px rgba(197, 160, 89, 0.4); transform: translateY(-2px); }
 
         .socials { display: flex; gap: 30px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
-        .soc-link { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-dim); padding-bottom: 3px; border-bottom: 1px solid transparent; transition: 0.3s; }
+        .soc-link { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-dim); padding-bottom: 3px; border-bottom: 1px solid transparent; transition: 0.3s; text-decoration: none; }
         .soc-link:hover { color: var(--white); border-color: var(--gold); }
 
         /* FOOTER */
@@ -333,8 +343,11 @@
             .content-area { width: 100%; padding-top: 0; padding-bottom: 0px; }
             .hero-title { font-size: 3rem; }
             
-            /* ~1.5 to 2 inch spacing on mobile (120px) */
             .philosophy { padding: 40px 0 120px 0; text-align: left; }
+            .positioning { padding: 0 0 120px 0; text-align: left; }
+            .positioning .rope-label { text-align: left; }
+            .pos-text { text-align: left; font-size: 1rem; }
+            
             .rope-section { grid-template-columns: 1fr; gap: 5px; padding: 25px 0; margin-bottom: 120px; }
             .portfolio-section { padding-bottom: 120px; }
             .contact { padding: 120px 5%; }
@@ -349,7 +362,6 @@
             .form-grid { grid-template-columns: 1fr; gap: 15px; } 
             .contact-card { padding: 25px 20px; margin: 15px 0; }
             
-            /* Stack footer nicely on mobile */
             footer { flex-direction: column; text-align: center; gap: 10px; }
         }
     </style>
@@ -395,9 +407,9 @@
                 <span class="hero-intro">
                     <span id="type-text"></span><span class="cursor-blink"></span>
                 </span>
-                <h1 class="hero-title" id="hero-h1">Visual <br> Impact.</h1>
+                <h1 class="hero-title" id="hero-h1">Design That<br>Positions Brands.</h1>
                 <p class="hero-p" id="hero-p">
-                    I create logos, flyers, and brand identities that stand out. Based in <strong>Gwagwalada, Abuja, Nigeria</strong>, transforming visions into gold standards.
+                    I don’t design for decoration. I build strategic brand systems that shift perception, command attention, and convert interest into authority. Based in Gwagwalada, Abuja, working with businesses ready to look established,not average.
                 </p>
             </div>
         </aside>
@@ -409,6 +421,14 @@
             <section class="philosophy reveal">
                 <p class="phil-quote">
                     "I don't just design to make things look beautiful. I engineer <span class="phil-highlight">strategic visual systems</span> that give businesses an undeniable competitive edge."
+                </p>
+            </section>
+
+            <!-- POSITIONING SECTION -->
+            <section class="positioning reveal">
+                <div class="rope-label">Positioning</div>
+                <p class="pos-text">
+                    I’ve developed identity systems for food brands, oil & gas ventures, tech startups, lifestyle products, and event campaigns. Every project begins with clarity, who you are, how you should be perceived, and what visual language communicates authority in your market.
                 </p>
             </section>
 
@@ -447,14 +467,13 @@
         </main>
     </div> <!-- END SPLIT LAYOUT WRAPPER -->
 
-    <!-- 🚨 GRAND FINALE: FULL WIDTH CENTERED CONTACT WITH WHATSAPP 🚨 -->
+    <!-- GRAND FINALE: FULL WIDTH CENTERED CONTACT WITH WHATSAPP -->
     <div class="finale-wrapper">
         <section id="contact" class="contact reveal">
             <span class="contact-hand">Let's create something timeless</span>
             <h2>Ready to Elevate?</h2>
             
             <div class="contact-card">
-                <!-- 🚨 WHATSAPP INTEGRATION 🚨 -->
                 <form id="wa-form" class="contact-form-premium">
                     <div class="form-grid">
                         <div class="input-group">
@@ -487,7 +506,7 @@
 
         <footer>
             <div>&copy; 2026 Teslim Adeshina Adebayo</div>
-            <div class="footer-title">Strategic Brand Designer</div>
+            <div class="footer-title">Strategic Identity & Visual Systems</div>
             <div>Gwagwalada, Abuja, Nigeria</div>
         </footer>
     </div>
@@ -496,7 +515,7 @@
     <button id="backToTop" class="back-to-top hover-trigger">↑</button>
 
     <script>
-        // --- 🚨 WHATSAPP FORM LOGIC 🚨 ---
+        // --- WHATSAPP FORM LOGIC ---
         const waForm = document.getElementById('wa-form');
         if (waForm) {
             waForm.addEventListener('submit', function(e) {
@@ -513,7 +532,7 @@
             });
         }
 
-        // --- 🚨 SAFARI FAILSAFE PRELOADER 🚨 ---
+        // --- SAFARI FAILSAFE PRELOADER ---
         let preloaderRemoved = false;
         
         function removePreloader() {
@@ -587,7 +606,7 @@
             if (typeIdx < text.length && target) {
                 target.textContent += text.charAt(typeIdx);
                 typeIdx++;
-                setTimeout(typeNextChar, 70);
+                setTimeout(typeNextChar, 95);
             }
         }
 
@@ -629,7 +648,7 @@
         // --- PORTFOLIO DATA ---
         const portfolioData = [
             {
-                title: "Illustrations (Sketch vs Paint)",
+                title: "Concept Illustration & Process Systems",
                 projects: [
                     { name: "Concept Art 1", isSplit: true, img1: "https://ik.imagekit.io/kbldpk1pc/IMG-20260127-WA0030.jpg", img2: "https://ik.imagekit.io/kbldpk1pc/IMG-20260127-WA0031.jpg" },
                     { name: "Concept Art 2", isSplit: true, img1: "https://ik.imagekit.io/kbldpk1pc/IMG-20260129-WA0000.jpg", img2: "https://ik.imagekit.io/kbldpk1pc/IMG-20260129-WA0001.jpg" },
@@ -637,7 +656,7 @@
                 ]
             },
             {
-                title: "Food & Restaurant Branding & Flyers",
+                title: "Hospitality Brand Identity & Campaign Design",
                 projects: [
                     { name: "Enny’s Bites", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0012.jpg" },
                     { name: "Enny’s Bites", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0016.jpg" },
@@ -656,7 +675,7 @@
                 ]
             },
             {
-                title: "Beauty & Lifestyle Brand Identity",
+                title: "Lifestyle Brand Identity Systems",
                 projects: [
                     { name: "Scent by Fade", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0007.jpg" },
                     { name: "Scent by Fade", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0003.jpg" },
@@ -664,7 +683,7 @@
                 ]
             },
             {
-                title: "Corporate Branding & Logo Design",
+                title: "Corporate Identity & Strategic Logo Development",
                 projects: [
                     { name: "Cepat Oil & Gas", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0037.jpg" },
                     { name: "Cepat Oil & Gas", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0039.jpg" },
@@ -677,7 +696,7 @@
                 ]
             },
             {
-                title: "Social Media Graphics & Campaigns",
+                title: "Digital Campaign & Social Asset Design",
                 projects: [
                     { name: "LYNK", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0025.jpg" },
                     { name: "LYNK", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0023.jpg" },
@@ -687,7 +706,7 @@
                 ]
             },
             {
-                title: "Book Covers & Event Stationery",
+                title: "Editorial Design & Event Collateral Systems",
                 projects: [
                     { name: "Editorial Design", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0048.jpg" },
                     { name: "Editorial Design", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0053.jpg" },
@@ -700,7 +719,7 @@
                 ]
             },
             {
-                title: "General Promotional Flyers",
+                title: "Marketing Communication & Promotional Assets",
                 projects: [
                     { name: "Event Graphic", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0086.jpg" },
                     { name: "Event Graphic", img: "https://ik.imagekit.io/kbldpk1pc/IMG-20260124-WA0085.jpg" },
